@@ -1437,6 +1437,14 @@ a.btn {
   text-align: center;
 }
 
+.handoff .btn {
+  align-self: flex-start;
+  width: auto;
+  margin-top: 2px;
+  padding: 8px 14px;
+  font-size: 11px;
+}
+
 .noscript {
   margin: 0;
   padding: 13px 18px;

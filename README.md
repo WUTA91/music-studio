@@ -16,16 +16,18 @@ AI 写出来的曲子通常只有音符事件：什么时候敲底鼓、什么�
 
 ## 上线版本（2026-12-13）
 
-Cloudflare Pages 静态部署，没有构建步骤。**域名还没定，包里没有写死任何站点地址**；定了域名之后跑一次 `py tools/set-domain.py <站点根地址>`，canonical、OG、JSON-LD、robots、sitemap 会一起盖上。这一版相对本地稿改了这些：
+线上地址 **https://mustudio.wujingcn.top/**，Cloudflare Pages 静态部署，没有构建步骤。域名已通过 `tools/set-domain.py` 写进 canonical、Open Graph、JSON-LD、`robots.txt` 和 `sitemap.xml`。这一版相对本地稿改了这些：
 
 - **能直接上线**：补 `_headers`（CSP、缓存策略）、`robots.txt`、`404.html`、`site.webmanifest`、`favicon.svg` / `favicon.ico` / `apple-touch-icon.png`、`og-cover.webp`，`index.html` 补 Open Graph、Twitter Card 和 WebApplication 结构化数据（绝对地址部分留给 `set-domain.py` 生成）。
-- **缓存串**：`styles.css` 与四个脚本统一带 `?v=20261213a`，`_headers` 给它们 86400 秒缓存，HTML 走 `max-age=0, must-revalidate`。以后改这几个文件，把 HTML 里的 `?v=` 一起改掉再部署。
+- **缓存串**：`styles.css` 与四个脚本统一带 `?v=20261213c`，`_headers` 给它们 86400 秒缓存，HTML 走 `max-age=0, must-revalidate`。以后改这几个文件，把 HTML 里的 `?v=` 一起改掉再部署。
 - **「导入电台」按同源与否自动切换**：同源部署时保留原来的「写入本机并打开电台」；跨站点（两台分开部署时的默认状态）时换成两条真正可行的路——下载 WAV 拖进电台，或下载 `compiled-tracks.js` 提交到电台仓库。默认电台地址改成线上那台 `https://music.wujingcn.top/`，不再是那个已经不存在的 `../team-radio-deploy/index.html`。
 - **声明的界面文案改准**：说明弹窗、导入提示、`file://` 提示都不再说「刷新后会出现工坊歌单」这种在分开部署时不成立的话。
 
 ---
 
 ## 打开方式
+
+线上地址：**https://mustudio.wujingcn.top/**（部署后生效）。
 
 本地预览用任意静态服务器即可：
 
@@ -266,7 +268,7 @@ window.TEAM_MUSIC = {
 
 ### 线上默认：跨站点，走 WAV 或源码
 
-工坊和电台**分开部署时是两个站点**（电台在 `music.wujingcn.top`）。浏览器不允许 A 站点写 B 站点的 `localStorage`，所以这种部署下不显示「写入本机」按钮，只给两条真正可行的路：
+工坊和电台**分开部署时是两个站点**（当前线上就是 `mustudio.wujingcn.top` + `music.wujingcn.top`）。浏览器不允许 A 站点写 B 站点的 `localStorage`，所以这种部署下不显示「写入本机」按钮，只给两条真正可行的路：
 
 1. **下载 WAV** → 打开共鸣电台 → 「添加本地音乐」把文件拖进去，这次会话就能听。
 2. **下载 `compiled-tracks.js`** → 提交到电台仓库，所有人永久可听（做法见下面的同名小节）。
@@ -412,19 +414,19 @@ team-radio-studio/
 
 ## 部署
 
-凡事按两步走：**先传，再盖域名**。包里不含任何站点地址，所以先传上去也不会写错东西。
+凡事按两步走：**先传，再盖域名**。当前站点 `mustudio.wujingcn.top` 已经盖好了，下面的地址已写进文件，直接传就行。
 
 1. 整个文件夹就是可部署的源码目录，没有构建命令。Cloudflare Pages 里 Direct Upload 拖文件夹或拖 zip，或在目录里 `wrangler pages deploy .`。
-2. 域名定了以后，在目录里跑一次：
+2. 域名变了才需要重跑一次：
 
 ```text
-py tools/set-domain.py https://你的域名/
+py tools/set-domain.py https://mustudio.wujingcn.top/
 ```
 
 它会做四件事：往 `index.html` 写入 canonical、`og:url`、绝对 `og:image` / `twitter:image`、JSON-LD 的 `url`；往 `robots.txt` 追加 Sitemap 行；生成 `sitemap.xml`；把页面里的相对分享图换成绝对地址。重复跑会覆盖上一次的结果，换域名直接再跑一遍即可。
 
 3. `_headers` 生效后：HTML 每次回源校验，`styles.css` 与四个脚本缓存 86400 秒，图标与封面缓存 7 天。
-4. **改过 css / js 就把 `index.html` 里的 `?v=` 一起升**（当前 `20261213a`），否则浏览器会继续跑旧缓存。
+4. **改过 css / js 就把 `index.html` 里的 `?v=` 一起升**（当前 `20261213c`），否则浏览器会继续跑旧缓存。
 5. CSP 是 `script-src 'self' blob:`——载入用户拖进来的 `music.js` 走 `blob:`，所以不能把 `blob:` 去掉，否则「载入 AI 的 music.js」会被浏览器拦掉。
 6. 想改成「跟电台同源」以获得直接写入：把整个目录放进电台仓库的 `/studio/` 子目录，然后 `py tools/set-domain.py https://music.wujingcn.top/studio/`。
 
