@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="共鸣工坊 RADIO FORGE">
+  <rect width="200" height="200" rx="44" fill="#0b0a0d"/>
+  <g transform="translate(24 24) scale(0.76)">
+    <path d="M0 18 L18 0 H182 L200 18 V182 L182 200 H18 L0 182 Z" fill="#f3b06a"/>
+    <g fill="#0b0a0d">
+      <rect x="44" y="92" width="22" height="64"/>
+      <rect x="74" y="62" width="22" height="94"/>
+      <rect x="104" y="80" width="22" height="76"/>
+      <rect x="134" y="46" width="22" height="110"/>
+    </g>
+  </g>
+</svg>

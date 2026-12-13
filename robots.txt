@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# 站点地址定下来后，跑 tools/set-domain.py 会自动在下面追加 Sitemap 行

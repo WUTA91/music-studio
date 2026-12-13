@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0a0d">
+  <title>共鸣工坊 · RADIO FORGE｜34 层音色编译器</title>
+  <meta name="description" content="共鸣工坊：把 AI 写的合成曲目拆成 34 条音色通道，逐层开关、独奏、推子调整，实时试听，导出 WAV、工程文件或电台源码。全部在浏览器里跑，没有服务器和外部依赖。">
+  <meta name="author" content="WUJING 無境網絡">
+  <!-- 站点地址还没定：canonical / og:url / 绝对分享图由 tools/set-domain.py 在上线前写入 -->
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="共鸣工坊 · RADIO FORGE">
+  <meta property="og:title" content="共鸣工坊 · RADIO FORGE">
+  <meta property="og:description" content="把 AI 写的音符编译成你想要的音色：34 条通道逐层调整，实时试听，导出 WAV / 工程 / 电台源码。">
+  <meta property="og:image" content="og-cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="共鸣工坊 · 34 层音色编译器">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="共鸣工坊 · RADIO FORGE">
+  <meta name="twitter:description" content="把 AI 写的音符编译成你想要的音色：34 条通道逐层调整，实时试听，导出 WAV / 工程 / 电台源码。">
+  <meta name="twitter:image" content="og-cover.webp">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="styles.css?v=20261213a">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "共鸣工坊 · RADIO FORGE",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "zh-CN",
+    "description": "把 AI 写的合成曲目拆成 34 条音色通道，逐层开关、独奏、调整力度，实时试听并导出 WAV、工程文件或电台源码。",
+    "isPartOf": { "@type": "WebSite", "name": "WUJING 無境網絡", "url": "https://wujingcn.top/" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+  }
+  </script>
+</head>
+<body>
+  <noscript>
+    <p class="noscript">共鸣工坊在浏览器里用 Web Audio 实时合成声音，需要开启 JavaScript。开启后刷新即可继续。</p>
+  </noscript>
+
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.4 5.6v12.8L19 12z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.5" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="3.5" height="14" rx="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5 8.5A7.5 7.5 0 1 1 4.5 14M5 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.3 1-1.3 1.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="16.7" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 4v7M7.05 6.6a8 8 0 1 0 9.9 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__orb ambient__orb--a"></div>
+    <div class="ambient__orb ambient__orb--b"></div>
+    <div class="ambient__grid"></div>
+    <div class="ambient__noise"></div>
+  </div>
+
+  <div class="app" id="app">
+    <aside class="rail">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <path d="M0 18 L18 0 H182 L200 18 V182 L182 200 H18 L0 182 Z" fill="#f3b06a"/>
+            <g fill="#0b0a0d">
+              <rect x="44" y="92" width="22" height="64"/>
+              <rect x="74" y="62" width="22" height="94"/>
+              <rect x="104" y="80" width="22" height="76"/>
+              <rect x="134" y="46" width="22" height="110"/>
+            </g>
+          </svg>
+        </div>
+        <div class="brand__text">
+          <strong>RADIO FORGE</strong>
+          <span>共鸣编译器</span>
+        </div>
+      </div>
+
+      <div class="rail__section">
+        <div class="rail__title">
+          <span>曲目库</span>
+          <span class="mono" id="trackCount">—</span>
+        </div>
+        <nav class="track-list" id="trackList" aria-label="曲目库"></nav>
+      </div>
+
+      <div class="rail__actions">
+        <button class="rail-btn" id="loadMusicBtn">
+          <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+          <span>载入 AI 的 music.js</span>
+        </button>
+        <button class="rail-btn" id="loadProjectBtn">
+          <svg class="icon" aria-hidden="true"><use href="#i-chip"></use></svg>
+          <span>导入 .forge.json 工程</span>
+        </button>
+        <input type="file" id="musicInput" accept=".js,text/javascript,application/javascript" hidden>
+        <input type="file" id="projectInput" accept=".json,application/json" hidden>
+      </div>
+
+      <p class="rail__note">
+        内置曲目来自共鸣电台的 <code>music.js</code>。<br>
+        AI 新写的曲子也能直接载入，调完音色后带走 WAV、工程或源码。<br>
+        <button class="link-btn" id="helpBtn">使用说明</button>
+      </p>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar__left">
+          <span class="crumbs">团队空间 <i>/</i> 共鸣电台 <i>/</i> <strong>编译工坊</strong></span>
+          <h1>把 AI 写的音符，<br>编译成你想要的音色。</h1>
+        </div>
+        <div class="topbar__right">
+          <span class="status-pill" id="statusPill"><span class="status-dot"></span><span id="statusText">READY</span></span>
+          <button class="icon-btn" id="helpBtn2" aria-label="使用说明">
+            <svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="panel hero" aria-label="当前曲目">
+        <div class="cover" id="cover" aria-hidden="true">
+          <span class="cover__glyph" id="coverGlyph">晨</span>
+          <span class="cover__code mono" id="coverCode">FORGE—01</span>
+          <span class="cover__scan"></span>
+        </div>
+        <div class="hero__body">
+          <p class="eyebrow"><span class="eyebrow__dot"></span>NOW COMPILING · 正在编译</p>
+          <h2 id="trackTitle">晨光</h2>
+          <p class="hero__meta" id="trackMeta">共鸣小组 · LO-FI · 82 BPM</p>
+          <p class="hero__desc" id="trackDesc"></p>
+          <div class="hero__stats" id="trackStats"></div>
+        </div>
+        <div class="hero__side">
+          <div class="master">
+            <div class="master__head">
+              <span>总音量</span>
+              <strong class="mono" id="masterValue">90</strong>
+            </div>
+            <input class="range" id="masterVolume" type="range" min="0" max="100" step="1" value="90" aria-label="总音量">
+          </div>
+          <button class="btn btn--ghost" id="abBtn" aria-pressed="false">
+            <span class="ab-dot"></span><span id="abLabel">对比原始</span>
+          </button>
+          <button class="btn btn--ghost" id="resetMixBtn">
+            <svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg>
+            <span>重置本曲</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel transport" aria-label="播放控制">
+        <button class="play-btn" id="playBtn" aria-label="播放">
+          <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>
+        </button>
+        <button class="icon-btn transport__stop" id="stopBtn" aria-label="停止">
+          <svg class="icon" aria-hidden="true"><use href="#i-stop"></use></svg>
+        </button>
+        <div class="transport__time">
+          <strong id="timeNow">0:00</strong>
+          <span class="transport__slash">/</span>
+          <span id="timeTotal">0:00</span>
+        </div>
+        <input class="range range--seek" id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="播放进度">
+        <span class="transport__state mono" id="playState">READY</span>
+      </section>
+
+      <section class="panel timeline-panel" aria-label="事件时间线">
+        <div class="panel__head">
+          <h2>事件时间线 <span class="mono">EVENT TIMELINE</span></h2>
+          <span class="panel__hint">点击或拖动定位 · 淡色事件表示该音色已关闭</span>
+        </div>
+        <div class="timeline-wrap">
+          <canvas id="timeline" aria-label="曲目事件时间线"></canvas>
+        </div>
+        <div class="legend" id="legend"></div>
+      </section>
+
+      <section class="panel mixer" aria-label="音色台">
+        <div class="panel__head">
+          <h2>音色台 <span class="mono">MIXER</span></h2>
+          <div class="presets" id="presets" role="group" aria-label="快速预设">
+            <button type="button" data-preset="original">原始</button>
+            <button type="button" data-preset="rhythm">只要节奏</button>
+            <button type="button" data-preset="harmony">只要和声</button>
+            <button type="button" data-preset="melody">只要旋律</button>
+            <button type="button" data-preset="empty">全部关闭</button>
+          </div>
+        </div>
+        <p class="mixer__tip">关掉你不想听的那一层。独奏（S）会临时只保留选中的音色，导出时同样生效。</p>
+        <div class="mixer__body" id="mixer"></div>
+      </section>
+
+      <section class="panel output" aria-label="编译输出">
+        <div class="panel__head">
+          <h2>编译输出 <span class="mono">OUTPUT</span></h2>
+          <span class="panel__hint" id="outputMeta">—</span>
+        </div>
+        <div class="output__grid">
+          <article class="out-card out-card--primary">
+            <h3>导入电台 <span class="mono">TO RADIO</span></h3>
+            <label class="field">
+              <span>目标歌单</span>
+              <input id="targetPlaylist" type="text" maxlength="24" value="工坊曲目" spellcheck="false">
+            </label>
+            <label class="field">
+              <span>电台页面地址</span>
+              <input id="radioUrl" type="text" spellcheck="false" placeholder="https://music.wujingcn.top/">
+            </label>
+            <label class="check" id="openRadioLabel">
+              <input id="openRadio" type="checkbox" checked>
+              <span>写入后打开电台</span>
+            </label>
+            <button class="btn btn--primary" id="importRadioBtn">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              <span>写入本机并打开电台</span>
+            </button>
+            <div class="handoff" id="remoteHandoff" hidden>
+              <p class="out-card__text">线上工坊和电台是两个站点，浏览器不允许跨站写本地存储，所以「直接写入」只在同源部署时可用。带走编好的曲目有两条路：</p>
+              <ol class="handoff__list">
+                <li><b>下载 WAV</b>，在电台点「添加本地音乐」拖进去，这次会话就能听。</li>
+                <li><b>下载 compiled-tracks.js</b>，提交到电台仓库，所有人永久可听。</li>
+              </ol>
+              <a class="btn btn--ghost" href="https://music.wujingcn.top/" target="_blank" rel="noopener">
+                <span>打开共鸣电台 ↗</span>
+              </a>
+            </div>
+            <p class="out-card__note" id="importNote">编译器与电台需要在同一站点下打开（同一个域名 / 端口），才能直接写入。</p>
+          </article>
+
+          <article class="out-card">
+            <h3>下载音频 <span class="mono">WAV</span></h3>
+            <p class="out-card__text">把当前音色开关、独奏和音量离线渲染成一首完整的 WAV。</p>
+            <label class="check">
+              <input id="normalize" type="checkbox" checked>
+              <span>峰值标准化到 -0.5 dB</span>
+            </label>
+            <button class="btn btn--primary" id="downloadWavBtn">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+              <span>下载 WAV</span>
+            </button>
+            <p class="out-card__note" id="wavNote">渲染时间取决于曲目长度，请稍等。</p>
+          </article>
+
+          <article class="out-card">
+            <h3>工程文件 <span class="mono">PROJECT</span></h3>
+            <p class="out-card__text">保存当前曲目和音色台状态，可再次拖回工坊继续调整。</p>
+            <button class="btn btn--ghost" id="downloadProjectBtn">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+              <span>下载 .forge.json</span>
+            </button>
+            <p class="out-card__note">文件包含编译后的音符事件，可以直接交给电台。</p>
+          </article>
+
+          <article class="out-card">
+            <h3>源码 <span class="mono">JS</span></h3>
+            <p class="out-card__text">生成一个可以直接放进电台仓库的曲目脚本，永久加歌。</p>
+            <button class="btn btn--ghost" id="downloadJsBtn">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+              <span>下载 compiled-tracks.js</span>
+            </button>
+            <p class="out-card__note">放在 music.js 之后、app.js 之前加载即可。</p>
+          </article>
+        </div>
+
+        <div class="compile-log">
+          <div class="compile-log__head">
+            <span>编译日志 <span class="mono">LOG</span></span>
+            <button type="button" id="clearLogBtn">清空</button>
+          </div>
+          <div class="compile-log__body" id="log" role="log" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <span>共鸣工坊 · 为团队而做</span>
+        <span class="foot__dot"></span>
+        <span>100% 本地运行，无外部依赖</span>
+        <span class="foot__dot"></span>
+        <span>编好的曲目带走 WAV / 工程 / 源码</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="drop-overlay" id="dropOverlay" aria-hidden="true">
+    <div class="drop-overlay__box">
+      <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+      <strong>松手，载入这个文件</strong>
+      <span>支持 music.js 或 .forge.json 工程</span>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="sheet" id="helpDialog">
+    <div class="sheet__head">
+      <h2>怎么用共鸣工坊</h2>
+      <button class="icon-btn" id="helpClose" aria-label="关闭说明">
+        <svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg>
+      </button>
+    </div>
+    <ol class="help-list">
+      <li><strong>选一首曲目。</strong>左边是 AI 写的合成曲目，点一首就能试听。</li>
+      <li><strong>关掉不好听的音色。</strong>在音色台里按电源开关；S 是独奏；推子控制音量。所有调整都会实时反映到试听和时间线。</li>
+      <li><strong>带走曲目。</strong>「下载 WAV」把当前混音渲染成音频，在共鸣电台点「添加本地音乐」拖进去就能听；「下载工程」保留音色台状态，下次拖回来继续调；「下载 compiled-tracks.js」把曲目永久加进电台源码。只有两边同源部署时，「导入电台」才能直接写进本机歌单。</li>
+      <li><strong>载入 AI 新作。</strong>把新生成的 <code>music.js</code> 拖进窗口，或点左上角“载入 AI 的 music.js”。</li>
+    </ol>
+    <p class="sheet__note">
+      工坊和电台分开部署时是两个站点，浏览器不允许跨站写本地存储，所以默认走 WAV / 源码两条路。<br>
+      把工坊放进电台同一个站点下（例如 <code>music.wujingcn.top/studio/</code>）时，「写入本机并打开电台」可以直接用。
+    </p>
+  </dialog>
+
+  <script src="music.js?v=20261213a"></script>
+  <script src="audio.js?v=20261213a"></script>
+  <script src="forge.js?v=20261213a"></script>
+  <script src="studio.js?v=20261213a"></script>
+</body>
+</html>

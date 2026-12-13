@@ -1,0 +1,25 @@
+{
+  "name": "共鸣工坊 · RADIO FORGE",
+  "short_name": "共鸣工坊",
+  "description": "把 AI 写的合成曲目拆成 34 条音色通道，逐层调整后导出 WAV、工程文件或电台源码。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#08070a",
+  "theme_color": "#0b0a0d",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

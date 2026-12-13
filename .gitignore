@@ -1,0 +1,7 @@
+# WorkBuddy 工作区数据，不随站点发布
+.workbuddy/
+
+# 系统/编辑器杂项
+.DS_Store
+Thumbs.db
+*.log

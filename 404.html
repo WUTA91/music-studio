@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0a0d">
+  <meta name="robots" content="noindex">
+  <title>404 · 这一层没有声音｜共鸣工坊</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <style>
+    :root {
+      --accent: #f3b06a;
+      --accent-2: #ffd7a3;
+      --bg: #08070a;
+      --text: #f2eee9;
+      --faint: rgba(242, 238, 233, 0.36);
+      --line: rgba(255, 255, 255, 0.085);
+      --mono: "SFMono-Regular", "Cascadia Mono", "Consolas", monospace;
+      --font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      background:
+        radial-gradient(900px 520px at 18% 8%, rgba(243, 176, 106, 0.09), transparent 62%),
+        radial-gradient(760px 460px at 82% 92%, rgba(126, 106, 243, 0.07), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+    main { width: min(520px, 100%); }
+    .mono { font-family: var(--mono); letter-spacing: 0.16em; font-size: 10px; color: var(--faint); text-transform: uppercase; }
+    .code {
+      margin: 14px 0 0;
+      font-family: var(--mono);
+      font-size: clamp(84px, 26vw, 150px);
+      line-height: 0.86;
+      letter-spacing: -0.02em;
+      background: linear-gradient(150deg, var(--accent-2), var(--accent) 46%, rgba(243, 176, 106, 0.28));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    h1 { margin: 18px 0 8px; font-size: 19px; font-weight: 600; letter-spacing: 0.01em; }
+    p { margin: 0 0 26px; color: rgba(242, 238, 233, 0.5); font-size: 12.5px; line-height: 1.75; }
+    .links { display: flex; flex-wrap: wrap; gap: 9px; }
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 36px;
+      padding: 8px 15px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: rgba(242, 238, 233, 0.6);
+      font-size: 11.5px;
+      text-decoration: none;
+      transition: color .2s ease, border-color .2s ease, background-color .2s ease;
+    }
+    a:hover { color: var(--accent-2); border-color: rgba(243, 176, 106, 0.42); background: rgba(243, 176, 106, 0.06); }
+    a.primary { border-color: rgba(243, 176, 106, 0.4); background: rgba(243, 176, 106, 0.1); color: var(--accent-2); }
+    .rule { width: 34px; height: 1px; margin: 24px 0 0; background: rgba(243, 176, 106, 0.45); }
+    @media (prefers-reduced-motion: no-preference) {
+      .code { animation: float 7s ease-in-out infinite; }
+      @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="mono">RADIO FORGE / LOST SIGNAL</p>
+    <div class="code">404</div>
+    <h1>这一层没有声音。</h1>
+    <p>地址可能拼错了，或者这件东西已经下线。回到工坊重新选一首，或者直接去电台听已经编好的曲目。</p>
+    <div class="links">
+      <a class="primary" href="/">回到共鸣工坊</a>
+      <a href="https://music.wujingcn.top/">共鸣电台 ↗</a>
+      <a href="https://wujingcn.top/">無境網絡 ↗</a>
+    </div>
+    <div class="rule"></div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Cloudflare Pages：这些文件不上传到静态资源，避免把源文件和脚本带到线上。
+tools/
+README.md
